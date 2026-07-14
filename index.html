@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>청소년 주관적 건강인지율 및 스트레스 자가진단</title>
+    <style>
+        /* 청소년에게 어울리는 밝고 깔끔한 그라데이션 및 폰트 설정 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 30px 15px;
+            color: #333;
+        }
+        .box {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            color: #4a5568;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        h2 {
+            color: #4c51bf;
+            font-size: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+        .info-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        /* 질문 카드를 더 깔끔하고 눈에 띄게 변경 */
+        .q {
+            margin: 20px 0;
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #f7fafc;
+            transition: all 0.2s;
+        }
+        .q b {
+            font-size: 16px;
+            color: #2d3748;
+            display: block;
+            margin-bottom: 12px;
+        }
+        /* 라디오 버튼을 가로로 정렬하고 터치하기 편한 버튼 형태로 개선 */
+        .options-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .options-wrapper label {
+            display: inline-flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #cbd5e0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.1s, background 0.2s;
+        }
+        .options-wrapper label:hover {
+            background-color: #ebf4ff;
+            border-color: #bee3f8;
+        }
+        .options-wrapper input[type="radio"] {
+            margin-right: 6px;
+            width: 16px;
+            height: 16px;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            background: #fff;
+        }
+        /* 결과 확인 버튼 디자인 강화 */
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #4c51bf;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(76, 81, 191, 0.3);
+            margin-top: 30px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #434190;
+        }
+        /* 결과 화면 리디자인 */
+        .result {
+            display: none;
+            margin-top: 30px;
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #4c51bf;
+        }
+        .result h2 {
+            margin-top: 0;
+            color: #4c51bf;
+            border: none;
+        }
+        .score-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+        .bg-green { background-color: #48bb78; }
+        .bg-orange { background-color: #ed8936; }
+        .bg-red { background-color: #e53e3e; }
+        
+        .footer-info {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #718096;
+            border-top: 1px dashed #cbd5e0;
+            padding-top: 15px;
+        }
+        .footer-info a {
+            color: #4c51bf;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>📊 청소년 건강 및 스트레스 자가진단</h1>
+    
+    <h2>기본 정보</h2>
+    <div class="info-group">
+        <div class="info-item">
+            <select id="genderSelect">
+                <option value="">성별 선택 (필수)</option>
+                <option>남성</option>
+                <option>여성</option>
+                <option>응답하지 않음</option>
+            </select>
+        </div>
+        <div class="info-item">
+            <select id="ageSelect">
+                <option value="">연령 선택 (필수)</option>
+                <option>만 14세</option><option>만 15세</option><option>만 16세</option>
+                <option>만 17세</option><option>만 18세</option><option>만 19세</option>
+            </select>
+        </div>
+    </div>
+
+    <h2>1. 주관적 건강 인지율 테스트</h2>
+    <div id="health"></div>
+
+    <h2>2. 스트레스 자가진단</h2>
+    <div id="stress"></div>
+
+    <button onclick="calc()">결과 보기</button>
+
+    <div id="r" class="result"></div>
+</div>
+
+<script>
+const healthQ = [
+    ["현재 귀하의 전반적인 건강 상태는 어떻다고 생각하십니까?", ["매우 좋음", "좋음", "보통", "나쁨", "매우 나쁨"]],
+    ["1년 전과 비교했을 때 현재 건강 상태는 어떻습니까?", ["매우 좋아졌다", "조금 좋아졌다", "비슷하다", "조금 나빠졌다", "매우 나빠졌다"]],
+    ["평소 건강관리를 얼마나 잘 하고 있다고 생각하십니까?", ["매우 그렇다", "그렇다", "보통이다", "그렇지 않다", "전혀 그렇지 않다"]],
+    ["최근 2주 동안 건강 문제로 일상생활에 불편을 느낀 적이 있습니까?", ["전혀 없다", "거의 없다", "가끔 있다", "자주 있다", "항상 있다"]],
+    ["자신의 정신적 건강 상태는 어떻다고 생각하십니까?", ["매우 좋음", "좋음", "보통", "나쁨", "매우 나쁨"]],
+    ["규칙적으로 운동을 하고 있습니까?", ["주 5회 이상", "주 3~4회", "주 1~2회", "거의 하지 않는다"]],
+    ["자신의 식습관은 건강하다고 생각하십니까?", ["매우 그렇다", "그렇다", "보통이다", "그렇지 않다", "전혀 그렇지 않다"]],
+    ["충분한 수면(7~8시간)을 취하고 있습니까?", ["항상 그렇다", "대체로 그렇다", "보통이다", "거의 아니다", "전혀 아니다"]]
+];
+
+const stressQ = [
+    "학업 때문에 스트레스를 느낀다.",
+    "잠을 잘 이루지 못한다.",
+    "쉽게 짜증이 난다.",
+    "집중이 어렵다.",
+    "피곤함을 자주 느낀다.",
+    "걱정이 많다.",
+    "의욕이 없다.",
+    "혼자 있고 싶다.",
+    "시간이 부족하다고 느낀다.",
+    "불안감을 느낀다."
+];
+
+const h = document.getElementById('health'), s = document.getElementById('stress');
+
+// HTML 생성부 개선 (가로 배치를 위한 wrapper 추가)
+healthQ.forEach((q, i) => {
+    let d = `<div class="q"><b>${i + 1}. ${q[0]}</b><div class="options-wrapper">`;
+    q[1].forEach((o, j) => {
+        d += `<label><input type="radio" name="h${i}" value="${q[1].length - j}"> ${o}</label>`;
+    });
+    d += '</div></div>';
+    h.innerHTML += d;
+});
+
+stressQ.forEach((q, i) => {
+    let d = `<div class="q"><b>${i + 1}. ${q}</b><div class="options-wrapper">`;
+    ["전혀 아니다", "가끔", "보통", "자주", "항상"].forEach((o, j) => {
+        d += `<label><input type="radio" name="s${i}" value="${j}"> ${o}</label>`;
+    });
+    d += '</div></div>';
+    s.innerHTML += d;
+});
+
+function calc() {
+    // 0. 필수값 누락 검사 기능 추가
+    if(document.getElementById('genderSelect').value === "" || document.getElementById('ageSelect').value === "") {
+        alert("성별과 연령을 선택해 주세요!");
+        return;
+    }
+
+    let hs = 0, max = 0;
+    let hasUnansweredH = false;
+    
+    healthQ.forEach((q, i) => {
+        max += q[1].length;
+        let e = document.querySelector(`input[name=h${i}]:checked`);
+        if (e) {
+            hs += +e.value;
+        } else {
+            hasUnansweredH = true;
+        }
+    });
+
+    let ss = 0;
+    let hasUnansweredS = false;
+    
+    stressQ.forEach((q, i) => {
+        let e = document.querySelector(`input[name=s${i}]:checked`);
+        if (e) {
+            ss += +e.value;
+        } else {
+            hasUnansweredS = true;
+        }
+    });
+
+    if(hasUnansweredH || hasUnansweredS) {
+        alert("아직 답변하지 않은 문항이 있습니다. 모든 질문에 답해주세요!");
+        return;
+    }
+
+    // 결과 등급 점수화 및 배지 색상 설정
+    let pct = Math.round(hs / max * 100);
+    let hg = pct >= 90 ? "매우 건강" : pct >= 75 ? "건강" : pct >= 60 ? "보통" : pct >= 40 ? "주의" : "건강관리 필요";
+    let hColor = pct >= 75 ? "bg-green" : pct >= 40 ? "bg-orange" : "bg-red";
+
+    let sg = ss <= 10 ? "낮음" : ss <= 20 ? "보통" : ss <= 30 ? "높음" : "매우 높음";
+    let sColor = ss <= 20 ? "bg-green" : ss <= 30 ? "bg-orange" : "bg-red";
+
+    const rBox = document.getElementById('r');
+    rBox.style.display = 'block';
+    rBox.innerHTML = `
+        <h2>📝 진단 결과 Report</h2>
+        <p><b>나의 건강인지율:</b> ${pct}% <span class="score-badge ${hColor}">${hg}</span></p>
+        <p><b>스트레스 총점:</b> ${ss}점 <span class="score-badge ${sColor}">${sg}</span></p>
+        
+        <div style="background:#fff; padding:15px; border-radius:8px; margin-top:15px; font-size:14px; line-height:1.6; border-left:4px solid #4c51bf;">
+            💡 <b>청소년을 위한 한마디:</b><br>
+            건강인지율이 낮거나 스트레스가 높게 나왔다면 혼자 고민하지 마세요. 규칙적인 수면과 가벼운 산책이 뇌 속 스트레스 호르몬을 줄이는 데 큰 도움이 됩니다.
+        </div>
+
+        <div class="footer-info">
+            <p>※ 본 자가진단은 간이 테스트이며 의학적 진단을 대체할 수 없습니다.</p>
+            도움이 필요할 땐 <b>청소년전화 📞1388</b> (<a href="https://www.1388.go.kr" target="_blank">웹사이트 방문</a>)
+        </div>
+    `;
+
+    // 결과를 보여준 후 화면을 아래로 부드럽게 스크롤
+    window.scrollTo({ top: rBox.offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
